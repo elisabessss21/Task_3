@@ -1,5 +1,6 @@
 package stellar.tests;
 
+import io.qameta.allure.Description;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -11,12 +12,14 @@ class LoginTest extends BaseUiTest {
     }
 
     @Test
+    @Description("Проверка успешной авторизации зарегистрированного пользователя через кнопку входа на главной странице.")
     void loginFromMainPage() {
         loginFromMain();
         assertTrue(main.isLoggedIn());
     }
 
     @Test
+    @Description("Проверка успешной авторизации пользователя через переход в личный кабинет.")
     void loginFromAccountLink() {
         main.clickAccount();
         login.login(user);
@@ -24,6 +27,7 @@ class LoginTest extends BaseUiTest {
     }
 
     @Test
+    @Description("Проверка успешной авторизации пользователя через переход к форме входа со страницы регистрации.")
     void loginFromRegistrationForm() {
         main.clickLogin();
         login.clickRegistration();
@@ -34,6 +38,7 @@ class LoginTest extends BaseUiTest {
     }
 
     @Test
+    @Description("Проверка успешной авторизации пользователя через переход к форме входа со страницы восстановления пароля.")
     void loginFromRecoveryForm() {
         main.clickLogin();
         login.clickRecovery();
